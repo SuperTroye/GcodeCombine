@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GcodeCombine.MainWindow"
+        Title="G-code Combine Utility"
+        Width="820" Height="800"
+        MinWidth="640" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,12,0,4" />
+    </Style>
+    <Style Selector="StackPanel.side > Button">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="12" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
+
+    <!-- Files -->
+    <TextBlock Grid.Row="0" Classes="section" Margin="0,0,0,4"
+               Text="Files (merged top to bottom; drag files here to add)" />
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+      <ListBox x:Name="FilesList"
+               Height="150"
+               SelectionMode="Single"
+               DragDrop.AllowDrop="True"
+               SelectionChanged="OnFilesSelectionChanged" />
+      <StackPanel Grid.Column="1" Classes="side" Width="120" Margin="8,0,0,0" Spacing="6">
+        <Button Content="Add..." Click="OnAddFiles" />
+        <Button x:Name="RemoveButton" Content="Remove" Click="OnRemoveFile" />
+        <Button x:Name="MoveUpButton" Content="Move Up" Click="OnMoveUp" />
+        <Button x:Name="MoveDownButton" Content="Move Down" Click="OnMoveDown" />
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+      <TextBlock Text="Output:" VerticalAlignment="Center" />
+      <TextBox x:Name="OutputBox" Grid.Column="1" Margin="8,0" />
+      <Button Grid.Column="2" Content="Browse..." Width="120" HorizontalContentAlignment="Center"
+              Click="OnBrowseOutput" />
+    </Grid>
+
+    <!-- Tool change settings -->
+    <TextBlock Grid.Row="3" Classes="section"
+               Text="Tool change (always starts with M5; G90 is added before the pause)" />
+
+    <WrapPanel Grid.Row="4">
+      <TextBlock Text="G-code flavor:" VerticalAlignment="Center" Margin="0,0,8,0" />
+      <ComboBox x:Name="PresetBox" MinWidth="260" Margin="0,0,20,0"
+                SelectionChanged="OnPresetChanged" />
+      <CheckBox x:Name="PauseCheck" Content="Pause (M0) for tool change" IsChecked="True" Margin="0,0,20,0" />
+      <CheckBox x:Name="SkipSpindleStopCheck" Content="Skip spindle stop" IsChecked="True" Margin="0,0,20,0" />
+      <CheckBox x:Name="PreserveCommentsCheck" Content="Preserve comments" IsChecked="True" Margin="0,0,20,0" />
+      <CheckBox x:Name="VerboseCheck" Content="Verbose logging" IsChecked="True" />
+    </WrapPanel>
+
+    <TextBlock Grid.Row="5" Text="Commands before the pause:" Margin="0,8,0,4" />
+    <TextBox Grid.Row="6" x:Name="PreBox" AcceptsReturn="True" Height="60"
+             Text="G28 G91 Z0 (Retract Z to the G28 height)" />
+
+    <TextBlock Grid.Row="7" Text="Commands after the pause:" Margin="0,8,0,4" />
+    <TextBox Grid.Row="8" x:Name="PostBox" AcceptsReturn="True" Height="60" />
+
+    <!-- Actions -->
+    <StackPanel Grid.Row="9" Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+      <Button x:Name="MergeButton" Content="Merge" Width="100" HorizontalContentAlignment="Center"
+              Classes="accent" Click="OnMerge" />
+      <Button Content="Clear" Width="100" HorizontalContentAlignment="Center" Click="OnClear" />
+    </StackPanel>
+
+    <!-- Log -->
+    <TextBlock Grid.Row="10" Classes="section" Text="Log" />
+    <TextBox Grid.Row="11" x:Name="LogBox"
+             IsReadOnly="True"
+             AcceptsReturn="True"
+             TextWrapping="NoWrap"
+             FontFamily="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace"
+             FontSize="12"
+             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+             ScrollViewer.VerticalScrollBarVisibility="Auto" />
+  </Grid>
+</Window>

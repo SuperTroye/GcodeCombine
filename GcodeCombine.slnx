@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GcodeCombine.Core/GcodeCombine.Core.csproj" />
+    <Project Path="src/GcodeCombine/GcodeCombine.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Tests.csproj" Id="7e4f1e85-49cf-4a65-8ecc-b626114d328d" />
+  </Folder>
+</Solution>
