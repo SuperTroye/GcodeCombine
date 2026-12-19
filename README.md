@@ -1,5 +1,7 @@
 # GcodeCombine
 
+[![Build and test](https://github.com/SuperTroye/GcodeCombine/actions/workflows/build.yml/badge.svg)](https://github.com/SuperTroye/GcodeCombine/actions/workflows/build.yml)
+
 A small desktop app that joins several G-code files into one program, with a tool change between each file.
 
 Fusion 360 for Personal Use doesn't allow tool changes inside one posted program, so each tool has to be posted as its own file. GcodeCombine merges those files back into a single job. It was written for a Shapeoko running GRBL, and it also supports LinuxCNC.
