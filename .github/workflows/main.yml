@@ -38,4 +38,5 @@ jobs:
         run: dotnet build GcodeCombine.slnx --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test GcodeCombine.slnx --configuration Release --no-build --verbosity normal
+        # Uses Microsoft.Testing.Platform mode, turned on in global.json.
+        run: dotnet test --solution GcodeCombine.slnx --configuration Release --no-build

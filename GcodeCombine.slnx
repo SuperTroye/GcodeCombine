@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/main.yml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/GcodeCombine.Core/GcodeCombine.Core.csproj" />
     <Project Path="src/GcodeCombine/GcodeCombine.csproj" />
