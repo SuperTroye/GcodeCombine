@@ -1,6 +1,6 @@
 # GcodeCombine
 
-[![Build and test](https://github.com/SuperTroye/GcodeCombine/actions/workflows/build.yml/badge.svg)](https://github.com/SuperTroye/GcodeCombine/actions/workflows/build.yml)
+[![Build and test](https://github.com/SuperTroye/GcodeCombine/actions/workflows/main.yml/badge.svg)](https://github.com/SuperTroye/GcodeCombine/actions/workflows/main.yml)
 
 A small desktop app that joins several G-code files into one program, with a tool change between each file.
 
